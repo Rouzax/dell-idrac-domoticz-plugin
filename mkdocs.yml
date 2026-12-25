@@ -8,8 +8,20 @@ repo_url: https://github.com/Rouzax/dell-idrac-domoticz-plugin
 repo_name: Rouzax/dell-idrac-domoticz-plugin
 copyright: Copyright &copy; 2026 Rouzax - not affiliated with Dell Technologies
 
+# Built with Zensical, which reads this mkdocs.yml natively. Material for
+# MkDocs went into maintenance mode in November 2025; Zensical is the same
+# team's successor. Keeping the config in mkdocs.yml rather than the native
+# zensical.toml is deliberate: it is what the Zensical project itself does,
+# and it keeps the build tool swappable.
+#
+# Zensical has no `-d` / `--site-dir` flag, so this key is the only thing that
+# decides where the build lands, and docs.yml publishes exactly this path.
+site_dir: site
+
 theme:
   name: material
+  # Zensical defaults to its modern variant; classic keeps the Material look.
+  variant: classic
   icon:
     logo: material/server
     repo: fontawesome/brands/github
@@ -44,8 +56,8 @@ theme:
     - search.highlight
     - content.code.copy
 
-# Never publish the local-only planning docs (gitignored; also kept out of any
-# local `mkdocs gh-deploy` build where they exist on disk).
+# Zensical ignores exclude_docs; the local-only planning docs stay out of the
+# published site because they are gitignored, so CI never checks them out.
 exclude_docs: |
   superpowers/
 
@@ -55,8 +67,8 @@ extra_javascript:
   - javascripts/analytics.js
 
 # Renders a small icon row in the footer of every page. Icon names resolve against the sets
-# Material bundles under templates/.icons. fontawesome/brands/ko-fi is not in the installed
-# version, so this uses the simple-icons fallback, which is present.
+# Zensical bundles under templates/.icons, and an unknown name fails the build. Zensical also
+# ships fontawesome/brands/ko-fi; simple/kofi predates that and renders the same cup.
 extra:
   social:
     - icon: fontawesome/brands/github
@@ -80,8 +92,8 @@ markdown_extensions:
   - pymdownx.tabbed:
       alternate_style: true
   - pymdownx.emoji:
-      emoji_index: !!python/name:material.extensions.emoji.twemoji
-      emoji_generator: !!python/name:material.extensions.emoji.to_svg
+      emoji_index: !!python/name:zensical.extensions.emoji.twemoji
+      emoji_generator: !!python/name:zensical.extensions.emoji.to_svg
 
 nav:
   - Home: index.md

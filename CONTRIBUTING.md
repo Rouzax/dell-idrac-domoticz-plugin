@@ -57,12 +57,13 @@ Never commit the local literals file. It is gitignored and a test asserts it is 
 
 ## Docs
 
-The site under `docs/` is built with mkdocs-material and published to GitHub Pages by `.github/workflows/docs.yml` on every push to `main` that touches `docs/`, `mkdocs.yml` or `requirements-dev.txt`, which holds the mkdocs-material pin the workflow installs.
+The site under `docs/` is built with [Zensical](https://zensical.org/) from `mkdocs.yml` and published to GitHub Pages by `.github/workflows/docs.yml` on every push to `main` that touches `docs/`, `mkdocs.yml` or `requirements-docs.txt`, which holds the Zensical pin the workflow installs.
 
 Preview locally:
 
 ```bash
-mkdocs serve
+pip install -r requirements-docs.txt
+zensical serve
 ```
 
 If you change behaviour, update the docs in the same pull request. `docs/faq.md` is organised by symptom rather than by subsystem; please keep it that way.

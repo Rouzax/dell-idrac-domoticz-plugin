@@ -34,5 +34,5 @@ captures/
 tests/forbidden_literals.local.json
 *.local.json
 
-# mkdocs build output
+# docs build output (site_dir in mkdocs.yml)
 site/

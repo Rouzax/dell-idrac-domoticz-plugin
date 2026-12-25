@@ -1,13 +1,13 @@
 name: Deploy docs
 
-# Builds the mkdocs site and publishes it to the gh-pages branch (GitHub Pages).
+# Builds the Zensical site from mkdocs.yml and publishes it to the gh-pages branch (GitHub Pages).
 on:
   push:
     branches: [main]
     paths:
       - docs/**
       - mkdocs.yml
-      - requirements-dev.txt
+      - requirements-docs.txt
       - .github/workflows/docs.yml
   workflow_dispatch:
 
@@ -18,20 +18,22 @@ jobs:
   deploy:
     runs-on: ubuntu-latest
     permissions:
-      contents: write # mkdocs gh-deploy pushes the built site to gh-pages
+      contents: write # the publish step pushes the built site to gh-pages
     steps:
       - name: Checkout
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      # The pin lives in requirements-docs.txt, where Dependabot bumps it.
+      - name: Install Zensical
+        run: python3 -m pip install --disable-pip-version-check -r requirements-docs.txt
+
+      - name: Build
+        run: zensical build --clean --strict
+
+      # Zensical has no gh-deploy; this publishes site_dir to the gh-pages branch.
+      - name: Deploy to gh-pages
+        uses: peaceiris/actions-gh-pages@84c30a85c19949d7eee79c4ff27748b70285e453 # v4
         with:
-          fetch-depth: 0
-
-      # The pin lives in requirements-dev.txt, where Dependabot bumps it. Installing only that
-      # line keeps the build from pulling the rest of the dev toolchain.
-      - name: Install mkdocs-material
-        run: |
-          pin=$(grep -E '^mkdocs-material==' requirements-dev.txt)
-          test -n "$pin"
-          python3 -m pip install --disable-pip-version-check "$pin"
-
-      - name: Build and deploy to gh-pages
-        run: mkdocs gh-deploy --force --no-history
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          publish_dir: ./site
+          force_orphan: true

@@ -11,6 +11,7 @@ CONTRIBUTING.md          export-ignore
 CHANGELOG.md             export-ignore
 .vulture_whitelist.py    export-ignore
 requirements-dev.txt     export-ignore
+requirements-docs.txt    export-ignore
 .pre-commit-config.yaml  export-ignore
 .gitignore               export-ignore
 .gitattributes           export-ignore
